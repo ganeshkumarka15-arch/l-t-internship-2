@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FIRE WATER DEMAND CALCULATION FOR SPRINKLER SYSTEM - IS 15105:2021</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='l&t 2.css') }}" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="top-header">
+      <h1>FIRE WATER DEMAND CALCULATION FOR SPRINKLER SYSTEM - IS 15105:2021</h1>
+      <p>Design, Installation and Maintenance of Fixed Automatic Sprinkler Fire Extinguishing Systems</p>
+    </header>
+
+    <div class="filter-bar">
+      <select id="hazardFilter" name="selected_hazard" aria-label="Select Hazard">
+        <option value="all" selected>Select Hazard</option>
+        <option value="light">Light Hazard</option>
+        <option value="ordinary">Ordinary Hazard</option>
+        <option value="high">High Hazard</option>
+      </select>
+    </div>
+
+    <form id="sprinklerForm" class="main-layout">
+      <div class="table-container">
+        <table class="calc-table">
+          <thead>
+            <tr>
+              <th class="col-param">HAZARD CLASSIFICATION</th>
+              <th class="col-unit">UNIT</th>
+              <th class="col-hazard" data-hazard="light">LIGHT HAZARD</th>
+              <th class="col-hazard" data-hazard="ordinary">ORDINARY HAZARD</th>
+              <th class="col-hazard" data-hazard="high">HIGH HAZARD</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label-cell">Type of Occupancy</td>
+              <td class="unit-cell">-</td>
+              <td data-hazard="light">
+                <select name="light_occupancy" class="form-control">
+                  <option value="">Select</option>
+                  <option value="Offices">Offices</option>
+                  <option value="Schools">Schools</option>
+                  <option value="Hospitals">Hospitals</option>
+                  <option value="Hotels">Hotels</option>
+                </select>
+              </td>
+              <td data-hazard="ordinary">
+                <select name="ordinary_occupancy" class="form-control">
+                  <option value="">--Select--</option>
+                  <option value="Commercial Shops">Commercial Shops</option>
+                  <option value="Light Workshops">Light Workshops</option>
+                  <option value="Warehouses (Low/Med)">Warehouses (Low/Med)</option>
+                  <option value="Parking Garages">Parking Garages</option>
+                </select>
+              </td>
+              <td data-hazard="high">
+                <select name="high_occupancy" class="form-control">
+                  <option value="">--Select--</option>
+                  <option value="Chemical / Flammable">Chemical / Flammable</option>
+                  <option value="High-Piled Storage">High-Piled Storage</option>
+                  <option value="Textiles / Plastics">Textiles / Plastics</option>
+                  <option value="Paint / Solvent">Paint / Solvent</option>
+                </select>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="label-cell">Assumed maximum area of operation</td>
+              <td class="unit-cell">m²</td>
+              <td data-hazard="light"><input type="number" step="any" min="0" name="light_area" class="form-control" value="0" /></td>
+              <td data-hazard="ordinary"><input type="number" step="any" min="0" name="ordinary_area" class="form-control" value="0" /></td>
+              <td data-hazard="high"><input type="number" step="any" min="0" name="high_area" class="form-control" value="0" /></td>
+            </tr>
+
+            <tr>
+              <td class="label-cell">Coverage per sprinkler</td>
+              <td class="unit-cell">m²</td>
+              <td data-hazard="light"><input type="number" step="any" min="0" name="light_coverage" class="form-control" value="0" /></td>
+              <td data-hazard="ordinary"><input type="number" step="any" min="0" name="ordinary_coverage" class="form-control" value="0" /></td>
+              <td data-hazard="high"><input type="number" step="any" min="0" name="high_coverage" class="form-control" value="0" /></td>
+            </tr>
+
+            <tr>
+              <td class="label-cell">Application rate</td>
+              <td class="unit-cell">lpm/m²</td>
+              <td data-hazard="light"><input type="number" step="any" min="0" name="light_app_rate" class="form-control" value="0" /></td>
+              <td data-hazard="ordinary"><input type="number" step="any" min="0" name="ordinary_app_rate" class="form-control" value="0" /></td>
+              <td data-hazard="high"><input type="number" step="any" min="0" name="high_app_rate" class="form-control" value="0" /></td>
+            </tr>
+
+            <tr>
+              <td class="label-cell">Selected K-Factor</td>
+              <td class="unit-cell">lpm/<br />√bar</td>
+              <td data-hazard="light">
+                <select name="light_k_factor" class="form-control">
+                  <option value="80" selected>80</option>
+                  <option value="115">115</option>
+                  <option value="160">160</option>
+                </select>
+              </td>
+              <td data-hazard="ordinary">
+                <select name="ordinary_k_factor" class="form-control">
+                  <option value="80" selected>80</option>
+                  <option value="115">115</option>
+                  <option value="160">160</option>
+                </select>
+              </td>
+              <td data-hazard="high">
+                <select name="high_k_factor" class="form-control">
+                  <option value="80" selected>80</option>
+                  <option value="115">115</option>
+                  <option value="160">160</option>
+                </select>
+              </td>
+            </tr>
+
+            <tr>
+              <td class="label-cell">Minimum pressure at sprinkler</td>
+              <td class="unit-cell">kg/cm²</td>
+              <td data-hazard="light"><input type="number" step="any" min="0" name="light_min_pressure" class="form-control" value="0" /></td>
+              <td data-hazard="ordinary"><input type="number" step="any" min="0" name="ordinary_min_pressure" class="form-control" value="0" /></td>
+              <td data-hazard="high"><input type="number" step="any" min="0" name="high_min_pressure" class="form-control" value="0" /></td>
+            </tr>
+
+            <tr>
+              <td class="label-cell">Duration of pump operation</td>
+              <td class="unit-cell">Hours</td>
+              <td data-hazard="light"><input type="number" step="any" min="0" name="light_duration" class="form-control" value="0" /></td>
+              <td data-hazard="ordinary"><input type="number" step="any" min="0" name="ordinary_duration" class="form-control" value="0" /></td>
+              <td data-hazard="high"><input type="number" step="any" min="0" name="high_duration" class="form-control" value="0" /></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <aside class="notes-panel">
+        <div class="notes-section">
+          <h3>Design Notes:</h3>
+          <ul>
+            <li>Light Hazard: Minimum 30 min run or 60 m³ whichever is greater</li>
+            <li>Ordinary Hazard: Minimum 60 min run or 150 m³ whichever is greater</li>
+            <li>High Hazard: Minimum 120 min run</li>
+          </ul>
+        </div>
+        <div class="notes-section">
+          <h4>Formula Used:</h4>
+          <p class="formula-line">Flow = Density × Area</p>
+          <p class="formula-line">Tank Capacity = Flow × Duration</p>
+        </div>
+      </aside>
+    </form>
+
+    <div class="action-bar">
+      <button type="button" id="autofillBtn" class="btn-calculate btn-autofill">
+        AutoFill
+      </button>
+      <button type="submit" form="sprinklerForm" id="calculateBtn" class="btn-calculate">
+        Calculate
+      </button>
+    </div>
+
+    <!-- Processing Banner -->
+    <div id="processingBanner" class="processing-banner hidden" role="status" aria-live="polite">
+      <span class="spinner"></span>
+      <span>Processing, please wait ...</span>
+    </div>
+
+    <!-- Result Table: ONLY Selected Hazard Column Visible -->
+    <section id="resultSection" class="result-section hidden" aria-live="polite">
+      <div class="result-header">
+        <h2>SPRINKLER SYSTEM WATER DEMAND (EXCEL CALCULATED)</h2>
+        <h4>IS 15105 : 2021 - Automatic Sprinkler System</h4>
+        <div id="resultHazardHeading" class="hazard-heading"></div>
+      </div>
+
+      <div class="table-container">
+        <table class="calc-table result-table">
+          <thead>
+            <tr id="resultTableHead">
+              <th class="col-param">PARAMETER</th>
+              <th class="col-unit">UNIT</th>
+              <th class="col-hazard">VALUE</th>
+            </tr>
+          </thead>
+          <tbody id="resultTableBody"></tbody>
+          <tfoot>
+            <tr>
+              <td id="resultNoteCell" colspan="3" class="note-cell">
+                <b>Design Notes (IS 15105:2021):</b><br />
+                • Light Hazard: Minimum 30 min or 60 m³<br />
+                • Ordinary Hazard: Minimum 60 min or 150 m³<br />
+                • High Hazard: Minimum 120 min<br />
+                <b>Code Reference:</b> IS 15105 : 2021 - Fixed Automatic Sprinkler Systems
+              </td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="result-actions">
+        <a id="downloadExcelBtn" href="/download-excel" class="btn-download">Download Excel</a>
+        <a id="downloadPdfBtn" href="/download-pdf" class="btn-download btn-pdf">Download as PDF</a>
+      </div>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='l&t 2.js') }}"></script>
+</body>
+</html>

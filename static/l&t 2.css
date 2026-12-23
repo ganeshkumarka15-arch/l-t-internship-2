@@ -1,0 +1,345 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at top, #280804 0%, #140504 65%, #0a0202 100%);
+  color: #f5e6d3;
+  min-height: 100vh;
+  padding: 22px 18px 46px;
+}
+
+.page-wrapper {
+  max-width: 1360px;
+  margin: 0 auto;
+}
+
+.top-header {
+  text-align: center;
+  margin-bottom: 18px;
+}
+
+.top-header h1 {
+  color: #ff9d1c;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.top-header p {
+  color: #f3b856;
+  font-size: 0.9rem;
+}
+
+.filter-bar {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+#hazardFilter {
+  background-color: #2b2423;
+  color: #ffffff;
+  border: 1px solid #5c4642;
+  border-radius: 5px;
+  padding: 7px 14px;
+  min-width: 195px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  outline: none;
+}
+
+#hazardFilter:focus {
+  border-color: #ff6a1a;
+}
+
+.main-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.35fr) minmax(275px, 1fr);
+  gap: 18px;
+  align-items: stretch;
+}
+
+.table-container {
+  overflow-x: auto;
+  border: 1px solid #5a251a;
+  border-radius: 6px;
+  background-color: rgba(24, 9, 7, 0.9);
+}
+
+.calc-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 680px;
+}
+
+.calc-table th {
+  background: linear-gradient(180deg, #e63900 0%, #c62800 100%);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 13px 10px;
+  border: 1px solid #6e271a;
+  letter-spacing: 0.4px;
+}
+
+.calc-table td {
+  border: 1px solid #4b2118;
+  padding: 9px 10px;
+  vertical-align: middle;
+}
+
+.calc-table td[data-hazard] {
+  position: relative;
+  width: 20.6%;
+}
+
+.label-cell {
+  color: #f3b856;
+  font-weight: 600;
+  font-size: 0.88rem;
+  width: 28%;
+  text-align: left;
+}
+
+.unit-cell {
+  text-align: center;
+  color: #f3b856;
+  font-weight: 600;
+  font-size: 0.86rem;
+  width: 10%;
+}
+
+.form-control {
+  width: 100%;
+  background-color: #262222;
+  color: #ffffff;
+  border: 1px solid #4c4342;
+  border-radius: 4px;
+  padding: 7px 9px;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: #ff6a1a;
+  box-shadow: 0 0 0 2px rgba(255, 106, 26, 0.2);
+}
+
+/* Blocked / Disabled Hazard State */
+.hazard-disabled-header {
+  opacity: 0.4;
+  filter: grayscale(70%);
+}
+
+.hazard-disabled-cell {
+  background-color: rgba(12, 5, 4, 0.92);
+}
+
+.hazard-disabled-cell .form-control,
+.form-control:disabled {
+  background-color: #191515;
+  color: #6f6664;
+  border-color: #362e2d;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.hazard-block-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  cursor: not-allowed;
+  background: rgba(10, 4, 4, 0.25);
+}
+
+.notes-panel {
+  background: linear-gradient(180deg, #3b1c14 0%, #2d140e 100%);
+  border: 1px solid #6a3626;
+  border-radius: 8px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+}
+
+.notes-section h3,
+.notes-section h4 {
+  color: #ff9d1c;
+  font-size: 0.98rem;
+  margin-bottom: 11px;
+}
+
+.notes-section ul {
+  list-style: disc;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notes-section li,
+.formula-line {
+  color: #f4b95a;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+
+.formula-line {
+  margin-bottom: 8px;
+}
+
+.action-bar {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.btn-calculate {
+  background: linear-gradient(180deg, #ff5714 0%, #e03e00 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 5px;
+  padding: 10px 30px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, filter 0.15s ease;
+}
+
+.btn-autofill {
+  background: linear-gradient(180deg, #65a30d 0%, #4d7c0f 100%);
+}
+
+.btn-calculate:hover {
+  filter: brightness(1.08);
+}
+
+.btn-calculate:active {
+  transform: scale(0.98);
+}
+
+.processing-banner {
+  margin: 18px auto 0;
+  max-width: 420px;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background: rgba(255, 157, 28, 0.14);
+  border: 1px solid #ff9d1c;
+  color: #ffcc00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(255, 204, 0, 0.3);
+  border-top-color: #ffcc00;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.result-section {
+  margin-top: 28px;
+}
+
+.hidden {
+  display: none;
+}
+
+.result-header {
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.result-header h2 {
+  color: #ffcc00;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.result-header h4 {
+  color: #f3b856;
+  font-size: 0.95rem;
+  margin-top: 4px;
+}
+
+.hazard-heading {
+  color: #ffcc00;
+  text-transform: uppercase;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.result-table .label-cell {
+  width: 55%;
+}
+
+.result-table .unit-cell {
+  width: 15%;
+}
+
+.result-table .result-value-cell {
+  width: 30%;
+  background-color: #262222;
+  color: #ffffff;
+  font-weight: 700;
+  text-align: center;
+}
+
+.note-cell {
+  text-align: left;
+  color: #f4b95a;
+  font-size: 0.88rem;
+  line-height: 1.65;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.result-actions {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.btn-download {
+  background: linear-gradient(135deg, #b91c1c, #ff3c00);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 11px 24px;
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.btn-download.btn-pdf {
+  background: linear-gradient(135deg, #9a3412, #ea580c);
+}
+
+@media (max-width: 992px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+}
